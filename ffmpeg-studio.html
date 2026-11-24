@@ -103,7 +103,15 @@
     .toast.show { transform: translateY(0); opacity: 1; }
     .bridge-action { margin-top: 12px; }
     @media (max-width: 900px) { .app { padding: 18px 14px 30px; } header { align-items: flex-start; flex-direction: column; } .layout { grid-template-columns: 1fr; } .side-menu { position: static; grid-template-columns: repeat(4, 1fr); } .menu-title { display: none; } .menu-item { grid-template-columns: 1fr; justify-items: center; padding: 9px 5px; font-size: 12px; text-align: center; } .page.active { grid-template-columns: 1fr; } .viewer { min-height: auto; } .dropzone { min-height: 260px; } }
-  </style>
+  .app header h1 { font-size: clamp(1.65rem, 4vw, 2.55rem); letter-spacing: -.04em; }
+.app :where(a, button, input, select, textarea):focus-visible { outline: 2px solid #aacbff; outline-offset: 3px; }
+.library-header, .transport { flex-wrap: wrap; gap: .5rem; }
+.layout > *, .range-grid > * { min-width: 0; }
+@media (max-width: 580px) {
+  .side-menu .menu-item, .transport button, .library-header button { min-height: 44px; }
+  .range-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
   <main class="app">
@@ -136,7 +144,7 @@
         <audio id="audio" class="audio-preview" controls></audio>
         <div class="controls">
           <div class="transport"><button id="playBtn" type="button">▶ Lecture</button><button id="frameBack" class="icon-btn" title="Reculer de 100 ms" type="button">−100 ms</button><button id="frameForward" class="icon-btn" title="Avancer de 100 ms" type="button">+100 ms</button><span style="flex:1"></span><button id="chooseOutput" class="ghost" type="button">Dossier de sortie</button></div>
-          <input id="timeline" class="timeline" type="range" min="0" max="0" step="0.001" value="0" disabled>
+          <input id="timeline" aria-label="Position de lecture" class="timeline" type="range" min="0" max="0" step="0.001" value="0" disabled>
           <div class="time-row"><span id="currentTime">00:00:000</span><span id="duration">00:00:000</span></div>
           <div class="range-grid">
             <label class="field"><span class="label">Début</span><input id="startInput" type="text" value="00:00:000" inputmode="text"></label>
